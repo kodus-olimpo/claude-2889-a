@@ -8,6 +8,7 @@ export interface EnrollmentServiceInput {
 
 export class EnrollmentService {
     price(input: EnrollmentServiceInput): number {
-        return computeTuitionPrice(input.monthlyBaseCents, input.options);
-    }
-}
+        return computeTuitionPrice(input.monthlyBaseCents, {
+            ...input.options,
+            rounding: input.options.rounding ?? 'cent',
+        });
