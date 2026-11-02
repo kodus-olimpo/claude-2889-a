@@ -5,6 +5,8 @@ export interface PriceOptions {
     siblingCount?: number;
     scholarshipPct?: number;
     lateDays?: number;
+    /** 'whole' rounds to whole currency units, as printed invoices need. */
+    rounding?: 'cent' | 'whole';
 }
 
 const TERM_FACTOR: Record<Term, number> = {
@@ -32,5 +34,6 @@ export function computeTuitionPrice(
         (options.lateDays ?? 0) * LATE_FEE_PER_DAY_CENTS,
         MAX_LATE_FEE_CENTS,
     );
-    return Math.round(discounted + lateFee);
+    const total = discounted + lateFee;
+    return options.rounding === 'whole' ? Math.round(total / 100) * 100 : Math.round(total);
 }
