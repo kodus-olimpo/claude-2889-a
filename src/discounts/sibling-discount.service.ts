@@ -12,3 +12,8 @@ export class SiblingDiscountService {
             ...input.options,
             rounding: input.options.rounding ?? 'cent',
         });
+    }
+
+    /**
+     * secondChild: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
