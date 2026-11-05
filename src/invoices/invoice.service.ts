@@ -22,3 +22,8 @@ export class InvoiceService {
     monthlyInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
         studentId: string;
         amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
+        const options: PriceOptions = {
