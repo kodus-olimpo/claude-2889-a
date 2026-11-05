@@ -27,3 +27,8 @@ export class SiblingDiscountService {
         note: string;
     } {
         const options: PriceOptions = {
+            ...input.options,
+            term: 'monthly',
+            siblingCount: input.options.siblingCount ?? 0,
+            scholarshipPct: input.options.scholarshipPct ?? 0,
+            lateDays: input.options.lateDays ?? 0,
