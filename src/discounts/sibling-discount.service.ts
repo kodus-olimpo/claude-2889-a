@@ -32,3 +32,8 @@ export class SiblingDiscountService {
             siblingCount: input.options.siblingCount ?? 0,
             scholarshipPct: input.options.scholarshipPct ?? 0,
             lateDays: input.options.lateDays ?? 0,
+            rounding: 'whole',
+        };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
+        const paidCents = history
+            .filter((payment) => payment.paidCents > 0)
