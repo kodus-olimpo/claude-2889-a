@@ -47,3 +47,7 @@ export class EnrollmentService {
             throw new Error('EnrollmentService.newStudent: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * transferStudent: prices a semester charge for this flow. Siblings, scholarship and
