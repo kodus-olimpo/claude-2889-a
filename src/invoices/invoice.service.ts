@@ -42,3 +42,8 @@ export class InvoiceService {
         const note =
             balanceCents === 0
                 ? 'monthlyInvoice settled'
+                : `monthlyInvoice open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('InvoiceService.monthlyInvoice: negative price for ' + input.studentId);
+        }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
