@@ -47,3 +47,7 @@ export class InvoiceService {
             throw new Error('InvoiceService.monthlyInvoice: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * semesterInvoice: prices a semester charge for this flow. Siblings, scholarship and
