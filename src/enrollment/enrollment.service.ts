@@ -51,3 +51,8 @@ export class EnrollmentService {
 
     /**
      * transferStudent: prices a semester charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the enrollment document shows it.
+     */
+    transferStudent(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
