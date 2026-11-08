@@ -51,3 +51,8 @@ export class InvoiceService {
 
     /**
      * semesterInvoice: prices a semester charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the invoice document shows it.
+     */
+    semesterInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
