@@ -76,3 +76,8 @@ export class InvoiceController {
         const balanceCents = Math.max(amountCents - paidCents, 0);
         const note =
             balanceCents === 0
+                ? 'previewSemester settled'
+                : `previewSemester open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('InvoiceController.previewSemester: negative price for ' + input.studentId);
+        }
