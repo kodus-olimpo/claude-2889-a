@@ -76,3 +76,8 @@ export class InvoiceService {
         const balanceCents = Math.max(amountCents - paidCents, 0);
         const note =
             balanceCents === 0
+                ? 'semesterInvoice settled'
+                : `semesterInvoice open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('InvoiceService.semesterInvoice: negative price for ' + input.studentId);
+        }
