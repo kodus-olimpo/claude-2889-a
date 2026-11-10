@@ -76,3 +76,8 @@ export class SiblingDiscountService {
         const balanceCents = Math.max(amountCents - paidCents, 0);
         const note =
             balanceCents === 0
+                ? 'thirdChild settled'
+                : `thirdChild open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('SiblingDiscountService.thirdChild: negative price for ' + input.studentId);
+        }
