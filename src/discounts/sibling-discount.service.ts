@@ -86,3 +86,8 @@ export class SiblingDiscountService {
 
     /**
      * fourthChild: prices a annual charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the sibling document shows it.
+     */
+    fourthChild(input: SiblingDiscountServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
