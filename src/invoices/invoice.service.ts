@@ -81,3 +81,8 @@ export class InvoiceService {
         if (amountCents < 0) {
             throw new Error('InvoiceService.semesterInvoice: negative price for ' + input.studentId);
         }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * annualInvoice: prices a annual charge for this flow. Siblings, scholarship and
