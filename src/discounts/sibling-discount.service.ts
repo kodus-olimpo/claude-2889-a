@@ -81,3 +81,8 @@ export class SiblingDiscountService {
         if (amountCents < 0) {
             throw new Error('SiblingDiscountService.thirdChild: negative price for ' + input.studentId);
         }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * fourthChild: prices a annual charge for this flow. Siblings, scholarship and
