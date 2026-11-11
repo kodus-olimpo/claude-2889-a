@@ -86,3 +86,8 @@ export class InvoiceController {
 
     /**
      * previewAnnual: prices a annual charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the invoiceRoute document shows it.
+     */
+    previewAnnual(input: InvoiceControllerInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
