@@ -81,3 +81,8 @@ export class InvoiceController {
         if (amountCents < 0) {
             throw new Error('InvoiceController.previewSemester: negative price for ' + input.studentId);
         }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * previewAnnual: prices a annual charge for this flow. Siblings, scholarship and
