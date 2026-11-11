@@ -81,3 +81,8 @@ export class EnrollmentService {
         if (amountCents < 0) {
             throw new Error('EnrollmentService.transferStudent: negative price for ' + input.studentId);
         }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    /**
+     * reEnrollment: prices a annual charge for this flow. Siblings, scholarship and
