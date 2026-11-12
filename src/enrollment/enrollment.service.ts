@@ -91,3 +91,8 @@ export class EnrollmentService {
      */
     reEnrollment(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
         studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
