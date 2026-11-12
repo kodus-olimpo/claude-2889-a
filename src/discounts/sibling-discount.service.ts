@@ -91,3 +91,8 @@ export class SiblingDiscountService {
      */
     fourthChild(input: SiblingDiscountServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
         studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
