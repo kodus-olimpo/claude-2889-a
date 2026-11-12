@@ -91,3 +91,8 @@ export class InvoiceService {
      */
     annualInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
         studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
