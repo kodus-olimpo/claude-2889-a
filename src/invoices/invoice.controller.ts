@@ -91,3 +91,8 @@ export class InvoiceController {
      */
     previewAnnual(input: InvoiceControllerInput, history: Array<{ paidCents: number; at: Date }> = []): {
         studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
