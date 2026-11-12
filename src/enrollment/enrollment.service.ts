@@ -96,3 +96,7 @@ export class EnrollmentService {
         balanceCents: number;
         note: string;
     } {
+        const options: PriceOptions = {
+            ...input.options,
+            term: 'annual',
+            siblingCount: input.options.siblingCount ?? 2,
