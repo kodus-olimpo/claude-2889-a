@@ -105,3 +105,8 @@ export class InvoiceController {
             rounding: 'whole',
         };
         const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
+        const paidCents = history
+            .filter((payment) => payment.paidCents > 0)
+            .reduce((sum, payment) => sum + payment.paidCents, 0);
+        const balanceCents = Math.max(amountCents - paidCents, 0);
+        const note =
