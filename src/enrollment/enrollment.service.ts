@@ -100,3 +100,8 @@ export class EnrollmentService {
             ...input.options,
             term: 'annual',
             siblingCount: input.options.siblingCount ?? 2,
+            scholarshipPct: input.options.scholarshipPct ?? 14,
+            lateDays: input.options.lateDays ?? 6,
+            rounding: 'whole',
+        };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
