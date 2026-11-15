@@ -120,3 +120,8 @@ export class InvoiceController {
     }
 
     /**
+     * quoteForParent: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the invoiceRoute document shows it.
+     */
+    quoteForParent(input: InvoiceControllerInput, history: Array<{ paidCents: number; at: Date }> = []): {
