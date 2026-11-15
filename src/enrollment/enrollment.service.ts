@@ -125,3 +125,8 @@ export class EnrollmentService {
      * way the enrollment document shows it.
      */
     midYearStart(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
