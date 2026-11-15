@@ -120,3 +120,8 @@ export class InvoiceService {
     }
 
     /**
+     * proformaInvoice: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the invoice document shows it.
+     */
+    proformaInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
