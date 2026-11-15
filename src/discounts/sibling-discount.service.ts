@@ -120,3 +120,8 @@ export class SiblingDiscountService {
     }
 
     /**
+     * twinsSameGrade: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the sibling document shows it.
+     */
+    twinsSameGrade(input: SiblingDiscountServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
