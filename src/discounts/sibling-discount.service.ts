@@ -125,3 +125,8 @@ export class SiblingDiscountService {
      * way the sibling document shows it.
      */
     twinsSameGrade(input: SiblingDiscountServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
