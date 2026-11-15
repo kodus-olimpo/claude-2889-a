@@ -125,3 +125,8 @@ export class InvoiceService {
      * way the invoice document shows it.
      */
     proformaInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
+        note: string;
