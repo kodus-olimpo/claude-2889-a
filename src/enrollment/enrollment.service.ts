@@ -120,3 +120,8 @@ export class EnrollmentService {
     }
 
     /**
+     * midYearStart: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the enrollment document shows it.
+     */
+    midYearStart(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
