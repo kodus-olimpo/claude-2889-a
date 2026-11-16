@@ -135,3 +135,8 @@ export class SiblingDiscountService {
             ...input.options,
             term: 'monthly',
             siblingCount: input.options.siblingCount ?? 3,
+            scholarshipPct: input.options.scholarshipPct ?? 21,
+            lateDays: input.options.lateDays ?? 9,
+            rounding: 'cent',
+        };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
