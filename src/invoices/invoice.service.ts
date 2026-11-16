@@ -130,3 +130,8 @@ export class InvoiceService {
         paidCents: number;
         balanceCents: number;
         note: string;
+    } {
+        const options: PriceOptions = {
+            ...input.options,
+            term: 'monthly',
+            siblingCount: input.options.siblingCount ?? 3,
