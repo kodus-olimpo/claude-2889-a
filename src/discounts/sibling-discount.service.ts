@@ -145,3 +145,8 @@ export class SiblingDiscountService {
             .reduce((sum, payment) => sum + payment.paidCents, 0);
         const balanceCents = Math.max(amountCents - paidCents, 0);
         const note =
+            balanceCents === 0
+                ? 'twinsSameGrade settled'
+                : `twinsSameGrade open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('SiblingDiscountService.twinsSameGrade: negative price for ' + input.studentId);
