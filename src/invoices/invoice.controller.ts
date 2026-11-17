@@ -145,3 +145,8 @@ export class InvoiceController {
             .reduce((sum, payment) => sum + payment.paidCents, 0);
         const balanceCents = Math.max(amountCents - paidCents, 0);
         const note =
+            balanceCents === 0
+                ? 'quoteForParent settled'
+                : `quoteForParent open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('InvoiceController.quoteForParent: negative price for ' + input.studentId);
