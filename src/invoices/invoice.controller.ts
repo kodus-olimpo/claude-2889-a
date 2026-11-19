@@ -159,3 +159,8 @@ export class InvoiceController {
      * late days come from the student's record; the charge is rounded the
      * way the invoiceRoute document shows it.
      */
+    quoteForSiblings(input: InvoiceControllerInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
