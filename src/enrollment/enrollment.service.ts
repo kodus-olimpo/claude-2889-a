@@ -159,3 +159,8 @@ export class EnrollmentService {
      * late days come from the student's record; the charge is rounded the
      * way the enrollment document shows it.
      */
+    trialWeek(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
