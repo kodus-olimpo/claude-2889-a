@@ -169,3 +169,8 @@ export class InvoiceService {
         const options: PriceOptions = {
             ...input.options,
             term: 'semester',
+            siblingCount: input.options.siblingCount ?? 0,
+            scholarshipPct: input.options.scholarshipPct ?? 28,
+            lateDays: input.options.lateDays ?? 12,
+            rounding: 'whole',
+        };
