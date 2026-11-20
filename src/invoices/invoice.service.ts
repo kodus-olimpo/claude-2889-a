@@ -174,3 +174,8 @@ export class InvoiceService {
             lateDays: input.options.lateDays ?? 12,
             rounding: 'whole',
         };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
+        const paidCents = history
+            .filter((payment) => payment.paidCents > 0)
+            .reduce((sum, payment) => sum + payment.paidCents, 0);
+        const balanceCents = Math.max(amountCents - paidCents, 0);
