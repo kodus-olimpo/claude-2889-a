@@ -184,3 +184,8 @@ export class InvoiceService {
                 ? 'correctionInvoice settled'
                 : `correctionInvoice open: ${(balanceCents / 100).toFixed(2)}`;
         if (amountCents < 0) {
+            throw new Error('InvoiceService.correctionInvoice: negative price for ' + input.studentId);
+        }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
