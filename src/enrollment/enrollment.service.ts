@@ -184,3 +184,8 @@ export class EnrollmentService {
                 ? 'trialWeek settled'
                 : `trialWeek open: ${(balanceCents / 100).toFixed(2)}`;
         if (amountCents < 0) {
+            throw new Error('EnrollmentService.trialWeek: negative price for ' + input.studentId);
+        }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
