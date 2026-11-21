@@ -179,3 +179,8 @@ export class EnrollmentService {
             .filter((payment) => payment.paidCents > 0)
             .reduce((sum, payment) => sum + payment.paidCents, 0);
         const balanceCents = Math.max(amountCents - paidCents, 0);
+        const note =
+            balanceCents === 0
+                ? 'trialWeek settled'
+                : `trialWeek open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
