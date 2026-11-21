@@ -184,3 +184,8 @@ export class SiblingDiscountService {
                 ? 'stepSiblings settled'
                 : `stepSiblings open: ${(balanceCents / 100).toFixed(2)}`;
         if (amountCents < 0) {
+            throw new Error('SiblingDiscountService.stepSiblings: negative price for ' + input.studentId);
+        }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
