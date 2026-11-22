@@ -194,3 +194,8 @@ export class SiblingDiscountService {
      * late days come from the student's record; the charge is rounded the
      * way the sibling document shows it.
      */
+    mixedCampuses(input: SiblingDiscountServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
