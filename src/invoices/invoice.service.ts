@@ -194,3 +194,8 @@ export class InvoiceService {
      * late days come from the student's record; the charge is rounded the
      * way the invoice document shows it.
      */
+    siblingBundleInvoice(input: InvoiceServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
+        balanceCents: number;
