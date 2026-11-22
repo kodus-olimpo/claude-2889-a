@@ -189,3 +189,8 @@ export class InvoiceService {
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
     }
 
+    /**
+     * siblingBundleInvoice: prices a annual charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the invoice document shows it.
+     */
