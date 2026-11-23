@@ -203,3 +203,8 @@ export class InvoiceController {
     } {
         const options: PriceOptions = {
             ...input.options,
+            term: 'annual',
+            siblingCount: input.options.siblingCount ?? 1,
+            scholarshipPct: input.options.scholarshipPct ?? 35,
+            lateDays: input.options.lateDays ?? 15,
+            rounding: 'cent',
