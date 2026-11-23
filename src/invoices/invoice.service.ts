@@ -199,3 +199,7 @@ export class InvoiceService {
         amountCents: number;
         paidCents: number;
         balanceCents: number;
+        note: string;
+    } {
+        const options: PriceOptions = {
+            ...input.options,
