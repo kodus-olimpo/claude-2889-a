@@ -208,3 +208,8 @@ export class InvoiceService {
             scholarshipPct: input.options.scholarshipPct ?? 35,
             lateDays: input.options.lateDays ?? 15,
             rounding: 'cent',
+        };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
+        const paidCents = history
+            .filter((payment) => payment.paidCents > 0)
+            .reduce((sum, payment) => sum + payment.paidCents, 0);
