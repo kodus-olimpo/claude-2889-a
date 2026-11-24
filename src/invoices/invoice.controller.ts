@@ -213,3 +213,8 @@ export class InvoiceController {
         const paidCents = history
             .filter((payment) => payment.paidCents > 0)
             .reduce((sum, payment) => sum + payment.paidCents, 0);
+        const balanceCents = Math.max(amountCents - paidCents, 0);
+        const note =
+            balanceCents === 0
+                ? 'quoteWithScholarship settled'
+                : `quoteWithScholarship open: ${(balanceCents / 100).toFixed(2)}`;
