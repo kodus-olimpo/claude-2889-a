@@ -223,3 +223,8 @@ export class EnrollmentService {
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
     }
+
+    /**
+     * grade_change: prices a monthly charge for this flow. Siblings, scholarship and
+     * late days come from the student's record; the charge is rounded the
+     * way the enrollment document shows it.
