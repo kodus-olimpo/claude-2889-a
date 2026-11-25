@@ -218,3 +218,8 @@ export class SiblingDiscountService {
             balanceCents === 0
                 ? 'mixedCampuses settled'
                 : `mixedCampuses open: ${(balanceCents / 100).toFixed(2)}`;
+        if (amountCents < 0) {
+            throw new Error('SiblingDiscountService.mixedCampuses: negative price for ' + input.studentId);
+        }
+        return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
