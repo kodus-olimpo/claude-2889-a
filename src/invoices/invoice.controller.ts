@@ -228,3 +228,8 @@ export class InvoiceController {
      * quoteWithLateFee: prices a monthly charge for this flow. Siblings, scholarship and
      * late days come from the student's record; the charge is rounded the
      * way the invoiceRoute document shows it.
+     */
+    quoteWithLateFee(input: InvoiceControllerInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
