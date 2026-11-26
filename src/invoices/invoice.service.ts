@@ -233,3 +233,8 @@ export class InvoiceService {
         studentId: string;
         amountCents: number;
         paidCents: number;
+        balanceCents: number;
+        note: string;
+    } {
+        const options: PriceOptions = {
+            ...input.options,
