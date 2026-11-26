@@ -228,3 +228,8 @@ export class EnrollmentService {
      * grade_change: prices a monthly charge for this flow. Siblings, scholarship and
      * late days come from the student's record; the charge is rounded the
      * way the enrollment document shows it.
+     */
+    grade_change(input: EnrollmentServiceInput, history: Array<{ paidCents: number; at: Date }> = []): {
+        studentId: string;
+        amountCents: number;
+        paidCents: number;
