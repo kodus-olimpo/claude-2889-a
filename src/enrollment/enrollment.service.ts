@@ -238,3 +238,8 @@ export class EnrollmentService {
     } {
         const options: PriceOptions = {
             ...input.options,
+            term: 'monthly',
+            siblingCount: input.options.siblingCount ?? 2,
+            scholarshipPct: input.options.scholarshipPct ?? 2,
+            lateDays: input.options.lateDays ?? 18,
+            rounding: 'whole',
