@@ -243,3 +243,8 @@ export class InvoiceController {
             scholarshipPct: input.options.scholarshipPct ?? 2,
             lateDays: input.options.lateDays ?? 18,
             rounding: 'whole',
+        };
+        const amountCents = computeTuitionPrice(input.monthlyBaseCents, options);
+        const paidCents = history
+            .filter((payment) => payment.paidCents > 0)
+            .reduce((sum, payment) => sum + payment.paidCents, 0);
