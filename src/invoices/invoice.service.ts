@@ -248,3 +248,7 @@ export class InvoiceService {
         const paidCents = history
             .filter((payment) => payment.paidCents > 0)
             .reduce((sum, payment) => sum + payment.paidCents, 0);
+        const balanceCents = Math.max(amountCents - paidCents, 0);
+        const note =
+            balanceCents === 0
+                ? 'scholarshipInvoice settled'
