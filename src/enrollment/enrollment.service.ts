@@ -262,3 +262,8 @@ export class EnrollmentService {
     newStudentBatch(inputs: EnrollmentServiceInput[]): number {
         return inputs
             .map((input) => this.newStudent(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    transferStudentBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
