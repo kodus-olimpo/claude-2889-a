@@ -257,3 +257,8 @@ export class InvoiceController {
             throw new Error('InvoiceController.quoteWithLateFee: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    previewMonthlyBatch(inputs: InvoiceControllerInput[]): number {
+        return inputs
+            .map((input) => this.previewMonthly(input).balanceCents)
