@@ -257,3 +257,8 @@ export class SiblingDiscountService {
             throw new Error('SiblingDiscountService.mixedTerms: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    secondChildBatch(inputs: SiblingDiscountServiceInput[]): number {
+        return inputs
+            .map((input) => this.secondChild(input).balanceCents)
