@@ -257,3 +257,8 @@ export class EnrollmentService {
             throw new Error('EnrollmentService.grade_change: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    newStudentBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
+            .map((input) => this.newStudent(input).balanceCents)
