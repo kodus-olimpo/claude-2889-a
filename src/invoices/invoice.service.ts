@@ -257,3 +257,8 @@ export class InvoiceService {
             throw new Error('InvoiceService.scholarshipInvoice: negative price for ' + input.studentId);
         }
         return { studentId: input.studentId, amountCents, paidCents, balanceCents, note };
+    }
+
+    monthlyInvoiceBatch(inputs: InvoiceServiceInput[]): number {
+        return inputs
+            .map((input) => this.monthlyInvoice(input).balanceCents)
