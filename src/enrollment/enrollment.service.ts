@@ -267,3 +267,8 @@ export class EnrollmentService {
 
     transferStudentBatch(inputs: EnrollmentServiceInput[]): number {
         return inputs
+            .map((input) => this.transferStudent(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    reEnrollmentBatch(inputs: EnrollmentServiceInput[]): number {
