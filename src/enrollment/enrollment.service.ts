@@ -272,3 +272,8 @@ export class EnrollmentService {
     }
 
     reEnrollmentBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
+            .map((input) => this.reEnrollment(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
