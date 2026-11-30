@@ -272,3 +272,8 @@ export class InvoiceController {
     }
 
     previewAnnualBatch(inputs: InvoiceControllerInput[]): number {
+        return inputs
+            .map((input) => this.previewAnnual(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
