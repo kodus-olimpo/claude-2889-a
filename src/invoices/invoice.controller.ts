@@ -267,3 +267,8 @@ export class InvoiceController {
 
     previewSemesterBatch(inputs: InvoiceControllerInput[]): number {
         return inputs
+            .map((input) => this.previewSemester(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    previewAnnualBatch(inputs: InvoiceControllerInput[]): number {
