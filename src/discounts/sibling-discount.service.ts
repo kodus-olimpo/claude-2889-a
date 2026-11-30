@@ -267,3 +267,8 @@ export class SiblingDiscountService {
 
     thirdChildBatch(inputs: SiblingDiscountServiceInput[]): number {
         return inputs
+            .map((input) => this.thirdChild(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    fourthChildBatch(inputs: SiblingDiscountServiceInput[]): number {
