@@ -277,3 +277,8 @@ export class InvoiceService {
             .reduce((sum, cents) => sum + cents, 0);
     }
 
+    proformaInvoiceBatch(inputs: InvoiceServiceInput[]): number {
+        return inputs
+            .map((input) => this.proformaInvoice(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
