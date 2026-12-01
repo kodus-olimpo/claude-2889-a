@@ -277,3 +277,8 @@ export class SiblingDiscountService {
             .reduce((sum, cents) => sum + cents, 0);
     }
 
+    twinsSameGradeBatch(inputs: SiblingDiscountServiceInput[]): number {
+        return inputs
+            .map((input) => this.twinsSameGrade(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
