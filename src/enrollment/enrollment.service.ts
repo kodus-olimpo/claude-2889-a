@@ -277,3 +277,8 @@ export class EnrollmentService {
             .reduce((sum, cents) => sum + cents, 0);
     }
 
+    midYearStartBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
+            .map((input) => this.midYearStart(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
