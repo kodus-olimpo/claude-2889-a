@@ -282,3 +282,8 @@ export class InvoiceController {
             .map((input) => this.quoteForParent(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
     }
+
+    quoteForSiblingsBatch(inputs: InvoiceControllerInput[]): number {
+        return inputs
+            .map((input) => this.quoteForSiblings(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
