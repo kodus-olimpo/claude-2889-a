@@ -282,3 +282,8 @@ export class EnrollmentService {
             .map((input) => this.midYearStart(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
     }
+
+    trialWeekBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
+            .map((input) => this.trialWeek(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
