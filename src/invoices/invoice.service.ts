@@ -282,3 +282,8 @@ export class InvoiceService {
             .map((input) => this.proformaInvoice(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
     }
+
+    correctionInvoiceBatch(inputs: InvoiceServiceInput[]): number {
+        return inputs
+            .map((input) => this.correctionInvoice(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
