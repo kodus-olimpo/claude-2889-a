@@ -292,3 +292,8 @@ export class EnrollmentService {
     waitlistPromotionBatch(inputs: EnrollmentServiceInput[]): number {
         return inputs
             .map((input) => this.waitlistPromotion(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    grade_changeBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
