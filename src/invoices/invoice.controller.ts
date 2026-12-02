@@ -292,3 +292,8 @@ export class InvoiceController {
     quoteWithScholarshipBatch(inputs: InvoiceControllerInput[]): number {
         return inputs
             .map((input) => this.quoteWithScholarship(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    quoteWithLateFeeBatch(inputs: InvoiceControllerInput[]): number {
+        return inputs
