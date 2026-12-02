@@ -287,3 +287,8 @@ export class InvoiceService {
         return inputs
             .map((input) => this.correctionInvoice(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    siblingBundleInvoiceBatch(inputs: InvoiceServiceInput[]): number {
+        return inputs
+            .map((input) => this.siblingBundleInvoice(input).balanceCents)
