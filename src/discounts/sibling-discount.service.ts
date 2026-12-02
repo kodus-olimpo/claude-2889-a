@@ -287,3 +287,8 @@ export class SiblingDiscountService {
         return inputs
             .map((input) => this.stepSiblings(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    mixedCampusesBatch(inputs: SiblingDiscountServiceInput[]): number {
+        return inputs
+            .map((input) => this.mixedCampuses(input).balanceCents)
