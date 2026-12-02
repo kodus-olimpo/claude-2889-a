@@ -292,3 +292,8 @@ export class InvoiceService {
     siblingBundleInvoiceBatch(inputs: InvoiceServiceInput[]): number {
         return inputs
             .map((input) => this.siblingBundleInvoice(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    scholarshipInvoiceBatch(inputs: InvoiceServiceInput[]): number {
+        return inputs
