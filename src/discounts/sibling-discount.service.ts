@@ -292,3 +292,8 @@ export class SiblingDiscountService {
     mixedCampusesBatch(inputs: SiblingDiscountServiceInput[]): number {
         return inputs
             .map((input) => this.mixedCampuses(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    mixedTermsBatch(inputs: SiblingDiscountServiceInput[]): number {
+        return inputs
