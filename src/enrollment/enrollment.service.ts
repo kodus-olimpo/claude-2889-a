@@ -287,3 +287,8 @@ export class EnrollmentService {
         return inputs
             .map((input) => this.trialWeek(input).balanceCents)
             .reduce((sum, cents) => sum + cents, 0);
+    }
+
+    waitlistPromotionBatch(inputs: EnrollmentServiceInput[]): number {
+        return inputs
+            .map((input) => this.waitlistPromotion(input).balanceCents)
