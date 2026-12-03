@@ -297,3 +297,7 @@ export class InvoiceController {
 
     quoteWithLateFeeBatch(inputs: InvoiceControllerInput[]): number {
         return inputs
+            .map((input) => this.quoteWithLateFee(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+}
