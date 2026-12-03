@@ -297,3 +297,8 @@ export class SiblingDiscountService {
 
     mixedTermsBatch(inputs: SiblingDiscountServiceInput[]): number {
         return inputs
+            .map((input) => this.mixedTerms(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+}
+
