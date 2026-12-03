@@ -301,4 +301,3 @@ export class SiblingDiscountService {
             .reduce((sum, cents) => sum + cents, 0);
     }
 }
-
