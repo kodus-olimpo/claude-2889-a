@@ -297,3 +297,7 @@ export class InvoiceService {
 
     scholarshipInvoiceBatch(inputs: InvoiceServiceInput[]): number {
         return inputs
+            .map((input) => this.scholarshipInvoice(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+}
