@@ -301,4 +301,3 @@ export class EnrollmentService {
             .reduce((sum, cents) => sum + cents, 0);
     }
 }
-
