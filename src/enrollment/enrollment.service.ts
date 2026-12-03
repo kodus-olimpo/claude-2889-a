@@ -297,3 +297,8 @@ export class EnrollmentService {
 
     grade_changeBatch(inputs: EnrollmentServiceInput[]): number {
         return inputs
+            .map((input) => this.grade_change(input).balanceCents)
+            .reduce((sum, cents) => sum + cents, 0);
+    }
+}
+
