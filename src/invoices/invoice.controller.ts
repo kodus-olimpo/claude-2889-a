@@ -1,0 +1,13 @@
+import { computeTuitionPrice, PriceOptions } from '../billing/price';
+
+export interface InvoiceControllerInput {
+    studentId: string;
+    monthlyBaseCents: number;
+    options: PriceOptions;
+}
+
+export class InvoiceController {
+    price(input: InvoiceControllerInput): number {
+        return computeTuitionPrice(input.monthlyBaseCents, input.options);
+    }
+}
